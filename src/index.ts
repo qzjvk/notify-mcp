@@ -5,7 +5,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod'
 
 const PORT = Number(process.env.PORT ?? 8791)
-const BIND = process.env.BIND ?? '127.0.0.1'
+const BIND = process.env.BIND ?? '0.0.0.0'
 const SOUND_DIR = '/usr/share/sounds/freedesktop/stereo'
 
 const SOUNDS: Record<string, string> = {

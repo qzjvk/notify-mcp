@@ -44,7 +44,7 @@ systemctl --user status notify-mcp.service
 curl http://127.0.0.1:8791/healthz
 ```
 
-The service listens on `127.0.0.1:8791` by default. Override with `PORT` and `BIND`.
+The service listens on `0.0.0.0:8791` by default, so it is reachable from other machines on the LAN (this box is `192.168.1.123`). Override with `PORT` and `BIND` if you want to lock it down. Because it is network-reachable and has no authentication, only expose it on a network you trust.
 
 ## Connect OpenCode
 
