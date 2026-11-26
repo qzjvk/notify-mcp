@@ -1,0 +1,18 @@
+[Unit]
+Description=Desktop notification MCP server
+After=notification-daemon.service
+Wants=notification-daemon.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gs/notify-mcp
+Environment=PORT=8791
+Environment=DISPLAY=:1
+Environment=XAUTHORITY=/home/gs/.Xauthority
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/bin/node /home/gs/notify-mcp/dist/index.js
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
